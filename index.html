@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Cervejaria Mar D'Morros — fábrica própria em Conselheiro Lafaiete-MG. Chopp artesanal, shows de rock, rodízio às quintas e cultura de quinta a domingo. Colecionando momentos.">
+<link rel="icon" href="assets/logo-final.png">
+<title>Cervejaria Mar D'Morros — Conselheiro Lafaiete · MG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17120c; --coal:#201913; --coal2:#2a2118;
+  --cream:#f3e8cf; --paper:#efe2c4; --paper2:#e7d6ae;
+  --gold:#dda63c; --gold2:#f0c35c; --amber:#b8401f; --red:#93301b;
+  --line:rgba(23,18,12,.22); --line-l:rgba(243,232,207,.22);
+  --shadow:0 2px 18px rgba(10,6,2,.55),0 1px 3px rgba(10,6,2,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--ink)}
+.anton{font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;font-weight:400;text-transform:uppercase}
+.marker{font-family:"Permanent Marker",cursive;font-weight:400}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;gap:18px;
+ padding:12px clamp(16px,3vw,36px);transition:background .35s,box-shadow .35s}
+.nav.solid{background:rgba(23,18,12,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-l)}
+.nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav .brand img{width:46px;height:46px;object-fit:contain;background:var(--cream);border-radius:50%;padding:2px;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.nav .brand b{font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:15px;line-height:1;text-shadow:var(--shadow)}
+.nav .brand small{display:block;font-family:"Archivo";font-size:10px;letter-spacing:.28em;color:var(--gold2);margin-top:3px}
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav nav a{text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+ padding:11px 12px;border-radius:999px;text-shadow:var(--shadow)}
+.nav nav a:hover{background:rgba(243,232,207,.14)}
+.nav .cta{background:var(--gold);color:var(--ink)!important;text-shadow:none!important;transform:rotate(-2deg)}
+.nav .cta:hover{background:var(--gold2)}
+@media(max-width:760px){.nav nav a:not(.cta){display:none}.nav .brand b{font-size:13px}}
+
+/* ---------- scrolltelling ---------- */
+.film{position:relative;height:460vh;background:#0d0a07}
+.film-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.film canvas,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .vignette{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(13,9,5,.38),transparent 26%,transparent 58%,rgba(13,9,5,.55))}
+.chapter{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:clamp(64px,11vh,120px);
+ opacity:0;pointer-events:none;will-change:opacity,transform}
+.chapter .kick{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.3em;
+ text-transform:uppercase;color:var(--gold2);text-shadow:var(--shadow);margin-bottom:14px}
+.chapter .kick::before{content:"";width:38px;height:3px;background:var(--amber);transform:rotate(-2deg)}
+.chapter h1,.chapter h2{transform:skewX(-5deg);transform-origin:left bottom;margin:0;font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;
+ font-size:clamp(64px,13.5vw,196px);letter-spacing:.005em;color:var(--cream);
+ filter:drop-shadow(0 3px 16px rgba(10,6,2,.55)) drop-shadow(0 1px 3px rgba(10,6,2,.6))}
+.chapter h1 .out,.chapter h2 .out{color:transparent;-webkit-text-stroke:2.5px var(--cream)}
+.chapter h1 .gold,.chapter h2 .gold{color:var(--gold2)}
+.chapter p{margin:16px 0 0;max-width:520px;font-size:clamp(16px,2vw,20px);line-height:1.45;font-weight:600;text-shadow:var(--shadow)}
+.chapter .sticker{position:absolute;right:2vw;top:-46px}
+.sticker{display:inline-block;background:var(--gold);color:var(--ink);font-family:"Permanent Marker";
+ padding:8px 16px 6px;border-radius:4px;transform:rotate(-4deg);font-size:clamp(15px,2vw,21px);
+ box-shadow:0 6px 18px rgba(0,0,0,.35);text-shadow:none}
+.sticker.red{background:var(--amber);color:var(--cream);transform:rotate(3deg)}
+.sticker.cream{background:var(--cream);color:var(--ink)}
+.film-hud{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:22px;z-index:5;
+ display:flex;align-items:center;gap:16px;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;text-shadow:var(--shadow)}
+.film-hud .bar{flex:1;height:3px;background:rgba(243,232,207,.28);border-radius:99px;overflow:hidden}
+.film-hud .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.film-hud .cue{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.load{position:absolute;top:84px;right:clamp(18px,5vw,72px);z-index:6;font-size:11px;font-weight:800;
+ letter-spacing:.26em;text-transform:uppercase;color:var(--cream);text-shadow:var(--shadow);transition:opacity .5s}
+.load.done{opacity:0}
+@media(max-width:640px){
+ .chapter{bottom:84px}.chapter h1,.chapter h2{font-size:clamp(58px,17vw,92px)}
+ .chapter .sticker{position:static;margin-bottom:14px}
+ .film-hud .cue{display:none}
+}
+
+/* ---------- marquee ---------- */
+.tape-wrap{overflow:clip;margin-top:-30px;padding:10px 0;position:relative;z-index:4}
+.tape{background:var(--gold);color:var(--ink);overflow:hidden;transform:rotate(-1.4deg) scale(1.04);
+ border-block:3px solid var(--ink)}
+.tape .track{display:flex;width:max-content;animation:tape 26s linear infinite;padding:10px 0}
+.tape span{font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;text-transform:uppercase;font-size:clamp(18px,2.6vw,28px);letter-spacing:.04em;
+ padding:0 14px;white-space:nowrap}
+.tape span i{font-style:normal;color:var(--amber)}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* ---------- seções / marca d'água ---------- */
+section{position:relative}
+.paper{background:linear-gradient(180deg,var(--paper),var(--cream) 55%,var(--paper));color:var(--ink);overflow:clip}
+.dark{background:linear-gradient(180deg,var(--coal),var(--ink));color:var(--cream);overflow:clip}
+.watermark{position:absolute;pointer-events:none;user-select:none;opacity:.08;z-index:0;
+ width:min(115vmin,980px);aspect-ratio:1;object-fit:contain}
+.paper .watermark{mix-blend-mode:multiply}
+.dark .watermark{opacity:.14}
+.sec{padding:clamp(84px,12vw,150px) 0;position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:12px;font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.eyebrow::before{content:"★";color:var(--amber);font-size:15px}
+.eyebrow .no{margin-left:auto;font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;letter-spacing:.1em;opacity:.45;font-size:14px}
+h2.big{transform:skewX(-3deg);transform-origin:left bottom;font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:18px 0 0;
+ font-size:clamp(44px,7.5vw,104px)}
+h2.big .out{color:transparent;-webkit-text-stroke:2px currentColor}
+h2.big .gold{color:var(--gold)}
+h2.big .amber{color:var(--amber)}
+.lead{font-size:clamp(17px,2.1vw,21px);line-height:1.6;font-weight:500;max-width:640px}
+
+/* entradas leves */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-44px) rotate(-1deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(44px) rotate(1deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv-r.in{opacity:1;transform:none}
+
+/* manifesto */
+.mani-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,84px);align-items:center;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:12.5px;
+ letter-spacing:.12em;text-transform:uppercase;background:transparent}
+.chip:nth-child(odd){transform:rotate(-1.6deg)}
+.chip:nth-child(even){transform:rotate(1.2deg)}
+.chip.fill{background:var(--ink);color:var(--cream)}
+.polaroid{background:#fdf8ea;padding:12px 12px 44px;box-shadow:0 24px 50px rgba(60,40,10,.28);transform:rotate(2.4deg);position:relative}
+.polaroid img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.polaroid figcaption{position:absolute;left:16px;bottom:8px;font-family:"Permanent Marker";font-size:19px;color:#4a3820;transform:rotate(-1.5deg)}
+.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);
+ background:rgba(240,195,92,.75);box-shadow:0 2px 6px rgba(0,0,0,.15);z-index:2}
+@media(max-width:860px){.mani-grid{grid-template-columns:1fr}}
+
+/* tracklist de cervejas */
+.tracks{margin-top:clamp(40px,6vw,72px);border-top:2px dashed var(--line)}
+.track{display:grid;grid-template-columns:76px 1fr auto 190px;gap:clamp(16px,3vw,40px);align-items:center;
+ padding:26px 14px;border-bottom:2px dashed var(--line);position:relative;transition:background .35s;overflow:hidden}
+.track:hover{background:rgba(221,166,60,.16)}
+.track .num{font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;font-size:clamp(30px,4vw,46px);color:transparent;-webkit-text-stroke:1.8px var(--amber);line-height:1}
+.track h3{margin:0;font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;
+ font-size:clamp(34px,5.2vw,64px);transition:transform .35s}
+.track:hover h3{transform:translateX(8px) skewX(-4deg)}
+.track p{margin:8px 0 0;font-size:15.5px;line-height:1.5;opacity:.82;max-width:520px;font-weight:500}
+.track .style{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:11.5px;letter-spacing:.3em;
+ text-transform:uppercase;color:var(--amber);white-space:nowrap}
+.track .shot{height:132px;overflow:hidden;border:3px solid var(--ink);transform:rotate(-1.6deg);
+ box-shadow:6px 6px 0 rgba(23,18,12,.85);transition:transform .4s}
+.track:nth-child(even) .shot{transform:rotate(1.6deg)}
+.track:hover .shot{transform:rotate(0) scale(1.05)}
+.track .shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.track:hover .shot img{transform:scale(1.06)}
+@media(max-width:860px){
+ .track{grid-template-columns:52px 1fr 118px;padding:22px 6px}
+ .track .style{display:none}.track .shot{height:104px}
+}
+@media(max-width:520px){.track{grid-template-columns:44px 1fr}.track .shot{grid-column:2;height:150px}}
+
+/* flyer rodízio */
+.flyer{background:linear-gradient(160deg,#c94f24,var(--amber) 55%,var(--red));color:var(--cream)}
+.flyer::before,.flyer::after{content:"";position:absolute;left:0;right:0;height:16px;z-index:2;
+ background:linear-gradient(-45deg,transparent 12px,var(--paper) 0) 0 0/24px 24px repeat-x,
+            linear-gradient(45deg,transparent 12px,var(--paper) 0) 12px 0/24px 24px repeat-x}
+.flyer::before{top:-1px;transform:rotate(180deg)}
+.flyer::after{bottom:-1px}
+.flyer-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,80px);align-items:center}
+.flyer h2.big{font-size:clamp(52px,8.5vw,118px);text-shadow:4px 4px 0 rgba(23,18,12,.9)}
+.flyer .lead{font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.1em;
+ text-transform:uppercase;font-size:14px;padding:16px 26px;border-radius:999px;border:3px solid var(--ink);
+ transition:transform .25s,box-shadow .25s;min-height:52px}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn.gold:hover{box-shadow:8px 8px 0 var(--ink)}
+.btn.ink{background:var(--ink);color:var(--cream);box-shadow:5px 5px 0 rgba(23,18,12,.35)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.stamp{display:inline-block;border:3px dashed currentColor;border-radius:8px;padding:8px 14px;font-weight:800;
+ letter-spacing:.22em;text-transform:uppercase;font-size:12px;transform:rotate(-3deg)}
+@media(max-width:860px){.flyer-grid{grid-template-columns:1fr}}
+.flyer-poster{border:3px solid var(--cream);box-shadow:10px 10px 0 rgba(23,18,12,.85);padding:clamp(28px,4vw,48px);
+ text-align:center;transform:rotate(1.6deg);background:rgba(23,18,12,.16)}
+.flyer-poster .day{font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;text-transform:uppercase;line-height:.85;
+ font-size:clamp(96px,13vw,176px);color:transparent;-webkit-text-stroke:3px var(--cream)}
+.flyer-poster .what{font-family:"Permanent Marker",cursive;font-size:clamp(24px,3.4vw,38px);color:var(--gold2);
+ transform:rotate(-2deg);display:inline-block;margin-top:10px}
+.flyer-poster .stars{letter-spacing:.5em;color:var(--gold2);margin-top:18px;font-size:18px}
+
+/* cultura / agenda */
+.culture-hero{position:relative;height:clamp(320px,52vh,540px);overflow:hidden;margin-top:clamp(36px,6vw,60px);
+ border:3px solid rgba(243,232,207,.85);box-shadow:10px 10px 0 rgba(0,0,0,.45)}
+.culture-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.culture-hero .tag{position:absolute;left:20px;bottom:20px}
+.gigs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(40px,6vw,68px)}
+.gig{border:2px solid var(--line-l);border-radius:6px;padding:28px 24px 30px;position:relative;overflow:hidden;
+ background:rgba(243,232,207,.04);transition:transform .35s,background .35s,border-color .35s;will-change:transform}
+.gig:nth-child(odd){transform:rotate(-.8deg)}
+.gig:nth-child(even){transform:rotate(.8deg)}
+.gig:hover{background:rgba(221,166,60,.1);border-color:var(--gold)}
+.gig .when{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;font-size:11px;
+ letter-spacing:.24em;text-transform:uppercase;padding:6px 10px;transform:rotate(-2deg)}
+.gig h3{margin:18px 0 10px;font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;
+ font-size:clamp(28px,3.4vw,40px)}
+.gig p{margin:0;line-height:1.55;opacity:.85;font-weight:500;font-size:15.5px}
+.gig .faixa{position:absolute;right:16px;top:14px;font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;opacity:.3;letter-spacing:.08em}
+@media(max-width:960px){.gigs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.gigs{grid-template-columns:1fr}}
+
+/* visita */
+.visit-hero{position:relative;height:clamp(320px,58vh,560px);overflow:hidden;margin-top:clamp(36px,6vw,64px);
+ border:3px solid var(--ink);box-shadow:10px 10px 0 rgba(23,18,12,.85)}
+.visit-hero img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.visit-hero .tag{position:absolute;left:20px;bottom:20px}
+.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.visit-card{border-top:3px solid var(--ink);padding-top:18px}
+.visit-card h3{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+.visit-card p{margin:0;font-size:18px;line-height:1.5;font-weight:600}
+.visit-card p small{display:block;font-size:14px;opacity:.7;font-weight:500;margin-top:4px}
+@media(max-width:760px){.visit-grid{grid-template-columns:1fr}}
+
+/* fecho */
+.fecho{text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--cream),var(--paper));color:var(--ink)}
+.fecho .logo-big{width:min(540px,88vw);height:auto;margin:0 auto}
+.fecho h2.big{font-size:clamp(40px,7vw,92px)}
+.fecho .slogan{font-family:"Permanent Marker";color:var(--amber);font-size:clamp(20px,3.4vw,32px);transform:rotate(-2deg);display:inline-block;margin-top:18px}
+footer{border-top:1px dashed var(--line);padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ font-size:13px;opacity:.85}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer a{font-weight:700;text-underline-offset:3px;padding:8px 0;display:inline-block}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .tape .track,.film-hud .cue{animation:none}
+ .rv,.rv-l,.rv-r{opacity:1;transform:none;transition:none}
+ .film{height:100svh}
+ .chapter{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="#topo" aria-label="Mar D'Morros — início">
+    <img src="assets/logo-final.png" alt="">
+    <b>Mar D'Morros<small>Cervejaria · MG</small></b>
+  </a>
+  <nav aria-label="Seções">
+    <a href="#cervejas">Cervejas</a>
+    <a href="#rodizio">Rodízio</a>
+    <a href="#cultura">Cultura</a>
+    <a href="#visita">Visita</a>
+    <a class="cta" href="https://wa.me/5531996042515" target="_blank" rel="noopener">Reservar</a>
+  </nav>
+</header>
+
+<main id="topo">
+
+<!-- ===== SCROLLTELLING: 120 frames no scroll ===== -->
+<section class="film" id="film" aria-label="Do campo ao copo — role para atravessar o campo de cevada até os copos da casa">
+  <div class="film-sticky">
+    <img class="poster" src="assets/still-1.jpg" alt="Campo de cevada dourado ao pôr do sol, com fileiras de lúpulo ao fundo">
+    <canvas id="filmCanvas" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="load" id="load">Carregando o filme · 0%</div>
+
+    <div class="chapter" data-start="0" data-end="0.30">
+      <span class="kick">Conselheiro Lafaiete · MG — fábrica própria</span>
+      <h1>Do <span class="out">campo</span></h1>
+      <p>Role devagar. A câmera atravessa a cevada dourada do jeito que a cerveja nasce: sem pressa.</p>
+    </div>
+
+    <div class="chapter" data-start="0.34" data-end="0.60">
+      <span class="kick">Cevada · lúpulo · pôr do sol</span>
+      <h2>Ao <span class="gold">copo</span></h2>
+      <p>Três copos esperando na mesa de madeira. Escura, dourada e vermelha — a casa em três cores.</p>
+    </div>
+
+    <div class="chapter" data-start="0.64" data-end="0.84">
+      <span class="kick">Rock n' roll cultural</span>
+      <h2>Um mar<br><span class="out">de morros</span></h2>
+      <p>Entre os morros de Minas, um mar de chopp artesanal, palco aceso e gente boa.</p>
+    </div>
+
+    <div class="chapter" data-start="0.87" data-end="1.01">
+      <span class="sticker">colecionando momentos ★</span>
+      <span class="kick">A melhor cervejaria da região</span>
+      <h2>Mar<br><span class="gold">D'Morros</span></h2>
+      <p>De quinta a domingo, na histórica Conselheiro Lafaiete. Cola que o som já vai começar.</p>
+    </div>
+
+    <div class="film-hud" aria-hidden="true">
+      <span id="frameNo">Quadro 001/120</span>
+      <span class="bar"><i id="filmBar"></i></span>
+      <span class="cue">Role ↓</span>
+    </div>
+  </div>
+</section>
+
+<div class="tape-wrap" aria-hidden="true"><div class="tape"><div class="track" id="tapeTrack"></div></div></div>
+
+<!-- ===== MANIFESTO ===== -->
+<section class="paper" id="manifesto">
+  <img class="watermark" data-para="0.06" src="assets/logo-final.png" alt="" aria-hidden="true"
+       style="right:-16vmin;top:-8vmin">
+  <div class="wrap sec">
+    <p class="eyebrow rv">Manifesto da casa <span class="no">Faixa 01</span></p>
+    <div class="mani-grid">
+      <div>
+        <h2 class="big rv">Não é só cerveja.<br>É o <span class="amber">rolê</span> <span class="out">inteiro.</span></h2>
+        <p class="lead rv" style="--d:.1s;margin-top:26px">Fábrica própria na histórica Conselheiro Lafaiete — a antiga Queluz de Minas.
+        Aqui o chopp sai da torneira da casa, o palco recebe rock ao vivo e a mesa vira ponto de encontro
+        de quinta a domingo. Streetwear no corpo, vinil na cabeça e espuma no copo.</p>
+        <div class="chips rv" style="--d:.18s">
+          <span class="chip fill">Fábrica própria</span>
+          <span class="chip">Qui a dom</span>
+          <span class="chip">Shows ao vivo</span>
+          <span class="chip">Pet friendly</span>
+          <span class="chip">Rodízio às quintas</span>
+        </div>
+      </div>
+      <figure class="polaroid rv-r" style="--d:.12s;margin:0">
+        <img src="assets/copo-campo.jpg" alt="Copo de cerveja dourada sobre mesa de madeira diante do campo de cevada ao pôr do sol" loading="lazy">
+        <figcaption>do campo, direto pra mesa ↑</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CERVEJAS / TRACKLIST ===== -->
+<section class="paper" id="cervejas" style="background:linear-gradient(180deg,var(--cream),var(--paper))">
+  <img class="watermark" data-para="-0.05" src="assets/logo-final.png" alt="" aria-hidden="true"
+       style="left:-20vmin;bottom:-14vmin">
+  <div class="wrap sec" style="padding-top:20px">
+    <p class="eyebrow rv">Lado A — as da casa <span class="no">Faixa 02</span></p>
+    <h2 class="big rv">Tracklist<br><span class="out">das cervejas</span></h2>
+    <p class="lead rv" style="--d:.08s;margin-top:22px">Cinco faixas autorais, direto da fábrica. Aperta o play no paladar —
+    o repertório gira nas torneiras e, às quintas, entra no rodízio.</p>
+
+    <div class="tracks">
+      <article class="track rv">
+        <span class="num">01</span>
+        <div><h3>Pilsen Puro Malte</h3>
+        <p>O clássico de abertura: dourada, limpa e refrescante, feita só com malte. O refrão que todo mundo canta junto.</p></div>
+        <span class="style">Pilsen · Puro malte</span>
+        <div class="shot"><img src="assets/still-36.jpg" alt="Copos da casa surgindo entre espigas de cevada dourada" loading="lazy" style="object-position:50% 55%"></div>
+      </article>
+
+      <article class="track rv">
+        <span class="num">02</span>
+        <div><h3>Bella Perenna</h3>
+        <p>Session IPA de corpo leve com explosão tropical de frutas amarelas e cítricas. Leve no gole, gigante no aroma.</p></div>
+        <span class="style">Session IPA</span>
+        <div class="shot"><img src="assets/still-72.jpg" alt="Copos da casa com o campo de cevada ao fundo" loading="lazy" style="object-position:62% 50%"></div>
+      </article>
+
+      <article class="track rv">
+        <span class="num">03</span>
+        <div><h3>American IPA</h3>
+        <p>A faixa pesada do disco: lúpulo marcante, amargor presente e final seco. Pra quem gosta do volume no talo.</p></div>
+        <span class="style">American IPA</span>
+        <div class="shot"><img src="assets/still-96.jpg" alt="Três copos da Mar D'Morros sobre mesa de madeira ao pôr do sol" loading="lazy" style="object-position:38% 55%"></div>
+      </article>
+
+      <article class="track rv">
+        <span class="num">04</span>
+        <div><h3>Doze Cordas</h3>
+        <p>Amber Lager âmbar como viola mineira: dulçor de malte, notas florais de lúpulo e um caramelo suave no final.</p></div>
+        <span class="style">Amber Lager</span>
+        <div class="shot"><img src="assets/still-120.jpg" alt="Copo âmbar avermelhado entre os copos da casa ao pôr do sol" loading="lazy" style="object-position:82% 55%"></div>
+      </article>
+
+      <article class="track rv">
+        <span class="num">05</span>
+        <div><h3>Blonde Ale</h3>
+        <p>Dourada e descomplicada, a faixa acústica do set: leve, equilibrada e feita pra acompanhar a noite inteira.</p></div>
+        <span class="style">Blonde Ale</span>
+        <div class="shot"><img src="assets/garrafas.jpg" alt="Garrafas âmbar geladas com cones de lúpulo e cevada sobre balcão de madeira" loading="lazy" style="object-position:50% 45%"></div>
+      </article>
+    </div>
+    <p class="rv" style="margin-top:26px;font-weight:600;opacity:.75">Nas torneiras o repertório gira — confere os estilos do dia no
+      <a href="https://www.instagram.com/mardmorros/" target="_blank" rel="noopener" style="font-weight:800;text-underline-offset:3px">@mardmorros</a>.</p>
+  </div>
+</section>
+
+<!-- ===== RODÍZIO / FLYER ===== -->
+<section class="flyer" id="rodizio">
+  <div class="wrap sec">
+    <div class="flyer-grid">
+      <div>
+        <p class="eyebrow rv" style="color:var(--cream)">Flyer da semana <span class="no" style="opacity:.6">Faixa 03</span></p>
+        <h2 class="big rv">Quinta é dia<br>de rodízio</h2>
+        <p class="lead rv" style="--d:.08s;margin-top:24px">Rodízio de chopp às quintas com os estilos da casa liberados.
+        Você chega, a torneira gira e a noite vira show. Chama a turma e garante a mesa.</p>
+        <p class="rv" style="--d:.14s;margin-top:26px"><span class="stamp">Estilos liberados ★ Quinta</span></p>
+        <div class="btns rv" style="--d:.2s">
+          <a class="btn gold" href="https://wa.me/5531996042515?text=Quero%20reservar%20pro%20rod%C3%ADzio%20de%20quinta!" target="_blank" rel="noopener">Reservar no WhatsApp</a>
+          <a class="btn ghost" href="https://beacons.ai/mardmorroscervejaria" target="_blank" rel="noopener">Reservas online</a>
+        </div>
+      </div>
+      <div class="flyer-poster rv-r" style="--d:.12s" aria-hidden="true">
+        <div class="day">Qui</div>
+        <span class="what">rodízio de chopp!</span>
+        <div class="stars">★★★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CULTURA ===== -->
+<section class="dark" id="cultura">
+  <img class="watermark" data-para="0.05" src="assets/logo-final.png" alt="" aria-hidden="true"
+       style="right:-18vmin;top:6vmin">
+  <div class="wrap sec">
+    <p class="eyebrow rv" style="color:var(--gold2)">Agenda &amp; cultura <span class="no">Faixa 04</span></p>
+    <h2 class="big rv">Palco aceso,<br><span class="gold">copo</span> <span class="out">na mão</span></h2>
+    <p class="lead rv" style="--d:.08s;margin-top:22px;opacity:.92">A Mar D'Morros é ponto de cultura em Lafaiete:
+    rock ao vivo, esporte, domingo em família e o cachorro junto. Programação completa sempre no Instagram.</p>
+
+    <figure class="culture-hero rv" style="margin-left:0;margin-right:0">
+      <img src="assets/palco.jpg" alt="Palco vazio da casa com guitarra, amplificador, microfone e bateria sob luz vermelha" loading="lazy">
+      <span class="sticker tag">O palco da casa ★</span>
+    </figure>
+
+    <div class="gigs">
+      <article class="gig rv"><span class="faixa">A1</span><span class="when">Ao vivo</span>
+        <h3>Shows de rock</h3><p>Guitarras, clássicos e bandas da região no palco da casa. A trilha sonora oficial do chopp.</p></article>
+      <article class="gig rv" style="--d:.07s"><span class="faixa">A2</span><span class="when">Festival</span>
+        <h3>Copa Rock</h3><p>O encontro de quem vive de música e cerveja boa — a copa mais barulhenta (e saborosa) da região.</p></article>
+      <article class="gig rv" style="--d:.14s"><span class="faixa">A3</span><span class="when">Domingo</span>
+        <h3>Samba rock</h3><p>Domingo pede balanço: samba rock pra fechar a semana dançando, com a mesa cheia e o copo gelado.</p></article>
+      <article class="gig rv"><span class="faixa">B1</span><span class="when">Esporte</span>
+        <h3>Treinão</h3><p>Treino coletivo pra suar a camisa — e depois repor as energias do jeito certo, na casa.</p></article>
+      <article class="gig rv" style="--d:.07s"><span class="faixa">B2</span><span class="when">Inverno</span>
+        <h3>Temporada de caldos</h3><p>Quando o frio aperta nos morros, entram os caldos da estação pra acompanhar os estilos mais encorpados.</p></article>
+      <article class="gig rv" style="--d:.14s"><span class="faixa">B3</span><span class="when">Sempre</span>
+        <h3>Pet friendly</h3><p>Seu melhor amigo é bem-vindo. Aqui a família inteira coleciona momentos — de quatro patas também.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISITA ===== -->
+<section class="paper" id="visita">
+  <img class="watermark" data-para="-0.06" src="assets/logo-final.png" alt="" aria-hidden="true"
+       style="left:-16vmin;top:-6vmin">
+  <div class="wrap sec">
+    <p class="eyebrow rv">Visita <span class="no">Faixa 05</span></p>
+    <h2 class="big rv">Cola <span class="amber">na casa</span></h2>
+
+    <div class="visit-hero rv">
+      <img id="visitImg" src="assets/taproom.jpg" alt="Balcão da Mar D'Morros com torneiras de chopp, copos servidos, pôsteres de rock, neon, skate e barris" loading="lazy">
+      <span class="sticker cream tag">O balcão da casa ★</span>
+    </div>
+
+    <div class="visit-grid">
+      <div class="visit-card rv"><h3>Endereço</h3>
+        <p>R. Dr. Mário de Rezende Dutra, 460<small>Ouro Verde — Conselheiro Lafaiete · MG</small></p></div>
+      <div class="visit-card rv" style="--d:.07s"><h3>Quando</h3>
+        <p>De quinta a domingo<small>Quinta tem rodízio de chopp · domingo tem samba rock</small></p></div>
+      <div class="visit-card rv" style="--d:.14s"><h3>Reservas</h3>
+        <p>(31) 99604-2515<small>WhatsApp ou pelo link de reservas da casa</small></p></div>
+    </div>
+
+    <div class="btns rv">
+      <a class="btn ink" href="https://wa.me/5531996042515" target="_blank" rel="noopener">WhatsApp da casa</a>
+      <a class="btn gold" href="https://beacons.ai/mardmorroscervejaria" target="_blank" rel="noopener">Reservar online</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cervejaria+Mar+D%27Morros+R.+Dr.+M%C3%A1rio+de+Rezende+Dutra+460+Ouro+Verde+Conselheiro+Lafaiete+MG" target="_blank" rel="noopener">Como chegar</a>
+      <a class="btn ghost" href="https://www.instagram.com/mardmorros/" target="_blank" rel="noopener">Instagram @mardmorros</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FECHO ===== -->
+<section class="fecho">
+  <div class="wrap sec">
+    <img class="logo-big rv" src="assets/logo-final.png" alt="Logo da Cervejaria Mar D'Morros — selo MD'M com morros e raios de sol">
+    <h2 class="big rv" style="--d:.08s">Do campo ao copo,<br><span class="amber">do palco</span> pra vida</h2>
+    <span class="slogan rv" style="--d:.16s">colecionando momentos ★</span>
+    <div class="btns rv" style="--d:.22s;justify-content:center">
+      <a class="btn gold" href="https://wa.me/5531996042515" target="_blank" rel="noopener">Garantir minha mesa</a>
+      <a class="btn ghost" href="#cervejas">Ver a tracklist</a>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>Cervejaria Mar D'Morros · R. Dr. Mário de Rezende Dutra, 460 — Ouro Verde, Conselheiro Lafaiete-MG</span>
+      <span><a href="https://www.instagram.com/mardmorros/" target="_blank" rel="noopener">@mardmorros</a> · Qui a dom</span>
+      <span>Beba com moderação. Proibido para menores de 18 anos.</span>
+    </div>
+  </footer>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* marquee */
+var words = ["Rock n' roll","Chopp artesanal","Rodízio às quintas","Fábrica própria","Colecionando momentos","Pet friendly","Conselheiro Lafaiete · MG"];
+var tape = document.getElementById("tapeTrack");
+var seq = words.map(function(w){return "<span>"+w+" <i>★</i></span>";}).join("");
+tape.innerHTML = seq + seq;
+
+/* nav sólida ao rolar */
+var nav = document.getElementById("nav");
+function onNav(){ nav.classList.toggle("solid", window.scrollY > window.innerHeight*0.75); }
+window.addEventListener("scroll", onNav, {passive:true}); onNav();
+
+/* entradas leves */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:.16, rootMargin:"0px 0px -6% 0px"});
+var revealEls = Array.prototype.slice.call(document.querySelectorAll(".rv,.rv-l,.rv-r"));
+revealEls.forEach(function(el){ io.observe(el); });
+function revealCheck(){
+  var vh = window.innerHeight;
+  revealEls = revealEls.filter(function(el){
+    if(el.classList.contains("in")) return false;
+    var r = el.getBoundingClientRect();
+    if(r.top < vh*0.96 && r.bottom > 0){ el.classList.add("in"); io.unobserve(el); return false; }
+    return true;
+  });
+}
+
+/* parallax discreto: marcas d'água + foto da visita */
+var paras = Array.prototype.slice.call(document.querySelectorAll("[data-para]"));
+var visitImg = document.getElementById("visitImg");
+function parallax(){
+  if(reduced) return;
+  var vh = window.innerHeight;
+  paras.forEach(function(el){
+    var r = el.parentElement.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > vh) return;
+    var off = (r.top + r.height/2 - vh/2) * parseFloat(el.getAttribute("data-para"));
+    var base = el.style.transform.indexOf("translate(-50%") > -1 ? "translate(-50%,-50%) " : "";
+    el.style.transform = base + "translateY(" + off.toFixed(1) + "px) rotate(" + (off*0.01).toFixed(2) + "deg)";
+  });
+  if(visitImg){
+    var vr = visitImg.parentElement.getBoundingClientRect();
+    if(vr.bottom > 0 && vr.top < vh){
+      var p = (vh - vr.top) / (vh + vr.height);
+      visitImg.style.transform = "translateY(" + (-(p*0.15*vr.height)).toFixed(1) + "px)";
+    }
+  }
+}
+
+/* hover com inclinação leve nos cards de cultura (só ponteiro fino) */
+if(window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduced){
+  document.querySelectorAll(".gig").forEach(function(card){
+    card.addEventListener("mousemove", function(ev){
+      var r = card.getBoundingClientRect();
+      var x = (ev.clientX - r.left)/r.width - .5, y = (ev.clientY - r.top)/r.height - .5;
+      card.style.transform = "perspective(700px) rotateX(" + (-y*5).toFixed(2) + "deg) rotateY(" + (x*6).toFixed(2) + "deg) translateY(-4px)";
+    });
+    card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+  });
+}
+
+/* ===== scrolltelling: 120 frames scrubados no canvas ===== */
+var TOTAL = 120;
+var film = document.getElementById("film");
+var canvas = document.getElementById("filmCanvas");
+var ctx = canvas.getContext("2d");
+var loadEl = document.getElementById("load");
+var barEl = document.getElementById("filmBar");
+var frameEl = document.getElementById("frameNo");
+var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+var frames = new Array(TOTAL), loaded = 0;
+var current = 0, target = 0, drawn = -1;
+
+function frameURL(i){ return "assets/frames/frame-" + String(i+1).padStart(3,"0") + ".webp"; }
+
+function resize(){
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+  canvas.width = Math.round(canvas.clientWidth * dpr);
+  canvas.height = Math.round(canvas.clientHeight * dpr);
+  drawn = -1;
+}
+window.addEventListener("resize", resize); resize();
+
+function draw(idx){
+  /* usa o quadro pedido ou o carregado mais próximo abaixo dele */
+  var i = idx;
+  while(i > 0 && !(frames[i] && frames[i].complete && frames[i].naturalWidth)) i--;
+  var img = frames[i];
+  if(!img || !img.complete || !img.naturalWidth) return;
+  if(i === drawn) return;
+  drawn = i;
+  var cw = canvas.width, ch = canvas.height;
+  var s = Math.max(cw/img.naturalWidth, ch/img.naturalHeight);
+  var w = img.naturalWidth*s, h = img.naturalHeight*s;
+  ctx.drawImage(img, (cw-w)/2, (ch-h)/2, w, h);
+}
+
+function progress(){
+  var r = film.getBoundingClientRect();
+  var total = film.offsetHeight - window.innerHeight;
+  if(total <= 0) return 1;
+  return Math.min(1, Math.max(0, -r.top/total));
+}
+
+function chapterStyle(p){
+  chapters.forEach(function(ch){
+    var a = parseFloat(ch.getAttribute("data-start")), b = parseFloat(ch.getAttribute("data-end"));
+    var fade = 0.055, o = 0, y = 46;
+    if(p >= a && p <= b){
+      o = Math.min(1, (p-a)/fade, (b-p)/fade);
+      if(a === 0) o = Math.min(1, (b-p)/fade);
+      if(b > 1) o = Math.min(1, (p-a)/fade);
+      y = (1-o) * 46;
+    } else if(p > b){ y = -46; }
+    ch.style.opacity = o.toFixed(3);
+    ch.style.transform = "translateY(" + y.toFixed(1) + "px)";
+  });
+}
+
+if(reduced){
+  var last = new Image();
+  last.onload = function(){ frames[TOTAL-1] = last; resize(); draw(TOTAL-1); };
+  last.src = frameURL(TOTAL-1);
+  loadEl.classList.add("done");
+  chapters.forEach(function(ch,i){ ch.style.opacity = (i === chapters.length-1) ? 1 : 0; });
+  barEl.style.width = "100%"; frameEl.textContent = "Quadro 120/120";
+} else {
+  for(var i=0;i<TOTAL;i++){
+    (function(i){
+      var img = new Image();
+      img.onload = img.onerror = function(){
+        loaded++;
+        var pct = Math.round(loaded/TOTAL*100);
+        loadEl.textContent = "Carregando o filme · " + pct + "%";
+        if(loaded >= TOTAL) loadEl.classList.add("done");
+        if(i === 0) draw(0);
+      };
+      img.src = frameURL(i);
+      frames[i] = img;
+    })(i);
+  }
+  (function loop(){
+    var p = progress();
+    target = p * (TOTAL-1);
+    current += (target - current) * 0.14;
+    if(Math.abs(target-current) < 0.01) current = target;
+    draw(Math.round(current));
+    chapterStyle(p);
+    barEl.style.width = (p*100).toFixed(1) + "%";
+    frameEl.textContent = "Quadro " + String(Math.round(current)+1).padStart(3,"0") + "/120";
+    parallax(); revealCheck();
+    requestAnimationFrame(loop);
+  })();
+}
+})();
+</script>
+</body>
+</html>
