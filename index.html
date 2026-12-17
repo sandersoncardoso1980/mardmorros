@@ -160,6 +160,50 @@ h2.big .amber{color:var(--amber)}
 }
 @media(max-width:520px){.track{grid-template-columns:44px 1fr}.track .shot{grid-column:2;height:150px}}
 
+/* fileira de estilos (foto real da casa) */
+.lineup{position:relative;height:clamp(300px,54vh,540px);overflow:hidden;margin:clamp(36px,6vw,60px) 0 0;
+ border:3px solid var(--ink);box-shadow:10px 10px 0 rgba(23,18,12,.85);transform:rotate(-.6deg)}
+.lineup img{width:100%;height:118%;object-fit:cover;object-position:50% 58%;will-change:transform}
+.lineup .tag{position:absolute;left:20px;bottom:20px}
+.lineup.rv.in{transform:rotate(-.6deg)}
+
+/* cozinha mineira */
+.cozinha{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(30px,6vw,76px);align-items:center;
+ margin-top:clamp(52px,8vw,88px)}
+.cozinha figure{margin:0;position:relative;transform:rotate(-1.4deg)}
+.cozinha figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 42%;
+ border:3px solid rgba(243,232,207,.9);box-shadow:10px 10px 0 rgba(0,0,0,.45)}
+.cozinha figure .tag{position:absolute;right:-10px;bottom:22px}
+.cozinha figure.rv-l.in{transform:rotate(-1.4deg)}
+.cozinha h3{margin:14px 0 0;font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;font-weight:400;
+ text-transform:uppercase;line-height:.95;font-size:clamp(40px,6vw,76px);transform:skewX(-3deg);transform-origin:left bottom}
+.cozinha h3 .gold{color:var(--gold)}
+.cozinha h3 .out{color:transparent;-webkit-text-stroke:2px var(--cream)}
+.cozinha p{margin:20px 0 0;font-size:clamp(16px,2vw,19px);line-height:1.6;font-weight:500;opacity:.92;max-width:560px}
+.cozinha .chips{margin-top:26px}
+.cozinha .chip{border-color:var(--cream);color:var(--cream)}
+.cozinha .chip.fill{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+@media(max-width:820px){.cozinha{grid-template-columns:1fr}.cozinha figure{max-width:480px}}
+
+/* reel / vídeo da casa */
+.reel{display:flex;align-items:center;gap:clamp(22px,4vw,44px);text-decoration:none;color:var(--cream);
+ margin-top:clamp(52px,8vw,88px);padding:clamp(28px,4.5vw,52px);
+ border:3px dashed rgba(243,232,207,.55);background:rgba(243,232,207,.04);
+ transition:background .35s,border-color .35s,transform .35s}
+.reel:hover{background:rgba(221,166,60,.12);border-color:var(--gold);transform:rotate(-.5deg)}
+.reel .play{flex:0 0 auto;width:clamp(84px,12vw,132px);aspect-ratio:1;border-radius:50%;
+ background:var(--gold);color:var(--ink);display:grid;place-items:center;
+ box-shadow:6px 6px 0 rgba(0,0,0,.5);transition:transform .35s}
+.reel:hover .play{transform:scale(1.08) rotate(-4deg)}
+.reel .play svg{width:42%;height:42%;margin-left:8%}
+.reel .kick{display:block;font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.reel .big{display:block;margin-top:10px;font-family:"Anton","Arial Narrow Bold",Impact,sans-serif;
+ text-transform:uppercase;line-height:.95;font-size:clamp(38px,6.5vw,84px);transform:skewX(-3deg);transform-origin:left bottom}
+.reel .big .out{color:transparent;-webkit-text-stroke:2px var(--cream)}
+.reel .sub{display:inline-block;margin-top:14px;font-family:"Permanent Marker",cursive;color:var(--gold2);
+ font-size:clamp(17px,2.4vw,24px);transform:rotate(-1.6deg)}
+@media(max-width:600px){.reel{flex-direction:column;align-items:flex-start}}
+
 /* flyer rodízio */
 .flyer{background:linear-gradient(160deg,#c94f24,var(--amber) 55%,var(--red));color:var(--cream)}
 .flyer::before,.flyer::after{content:"";position:absolute;left:0;right:0;height:16px;z-index:2;
@@ -193,7 +237,7 @@ h2.big .amber{color:var(--amber)}
 /* cultura / agenda */
 .culture-hero{position:relative;height:clamp(320px,52vh,540px);overflow:hidden;margin-top:clamp(36px,6vw,60px);
  border:3px solid rgba(243,232,207,.85);box-shadow:10px 10px 0 rgba(0,0,0,.45)}
-.culture-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.culture-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
 .culture-hero .tag{position:absolute;left:20px;bottom:20px}
 .gigs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(40px,6vw,68px)}
 .gig{border:2px solid var(--line-l);border-radius:6px;padding:28px 24px 30px;position:relative;overflow:hidden;
@@ -215,7 +259,14 @@ h2.big .amber{color:var(--amber)}
  border:3px solid var(--ink);box-shadow:10px 10px 0 rgba(23,18,12,.85)}
 .visit-hero img{width:100%;height:118%;object-fit:cover;will-change:transform}
 .visit-hero .tag{position:absolute;left:20px;bottom:20px}
-.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.visit-split{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(30px,6vw,72px);align-items:center;margin-top:clamp(36px,6vw,56px)}
+.visit-taps{margin:0;position:relative;transform:rotate(-1.2deg)}
+.visit-taps img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 42%;
+ border:3px solid var(--ink);box-shadow:10px 10px 0 rgba(23,18,12,.85)}
+.visit-taps .tag{position:absolute;left:16px;bottom:16px}
+.visit-taps.rv-l.in{transform:rotate(-1.2deg)}
+.visit-grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:0}
+@media(max-width:820px){.visit-split{grid-template-columns:1fr}.visit-taps{max-width:520px}}
 .visit-card{border-top:3px solid var(--ink);padding-top:18px}
 .visit-card h3{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
 .visit-card p{margin:0;font-size:18px;line-height:1.5;font-weight:600}
@@ -236,6 +287,7 @@ footer a{font-weight:700;text-underline-offset:3px;padding:8px 0;display:inline-
  html{scroll-behavior:auto}
  .tape .track,.film-hud .cue{animation:none}
  .rv,.rv-l,.rv-r{opacity:1;transform:none;transition:none}
+ .reel,.reel .play{transition:none}
  .film{height:100svh}
  .chapter{transition:none}
 }
@@ -339,6 +391,11 @@ footer a{font-weight:700;text-underline-offset:3px;padding:8px 0;display:inline-
     <p class="lead rv" style="--d:.08s;margin-top:22px">Cinco faixas autorais, direto da fábrica. Aperta o play no paladar —
     o repertório gira nas torneiras e, às quintas, entra no rodízio.</p>
 
+    <figure class="lineup rv">
+      <img data-drift src="assets/fileira-copos-hd.jpg" alt="Fileira de copos da Mar D'Morros com todos os estilos da casa lado a lado sobre o balcão, da escura à dourada" loading="lazy">
+      <span class="sticker tag">Todos os estilos, lado a lado ★</span>
+    </figure>
+
     <div class="tracks">
       <article class="track rv">
         <span class="num">01</span>
@@ -369,7 +426,7 @@ footer a{font-weight:700;text-underline-offset:3px;padding:8px 0;display:inline-
         <div><h3>Doze Cordas</h3>
         <p>Amber Lager âmbar como viola mineira: dulçor de malte, notas florais de lúpulo e um caramelo suave no final.</p></div>
         <span class="style">Amber Lager</span>
-        <div class="shot"><img src="assets/still-120.jpg" alt="Copo âmbar avermelhado entre os copos da casa ao pôr do sol" loading="lazy" style="object-position:82% 55%"></div>
+        <div class="shot"><img src="assets/doze-cordas-hd.jpg" alt="Taça servida e garrafa da Doze Cordas, a Amber Lager da casa" loading="lazy" style="object-position:50% 58%"></div>
       </article>
 
       <article class="track rv">
@@ -377,10 +434,11 @@ footer a{font-weight:700;text-underline-offset:3px;padding:8px 0;display:inline-
         <div><h3>Blonde Ale</h3>
         <p>Dourada e descomplicada, a faixa acústica do set: leve, equilibrada e feita pra acompanhar a noite inteira.</p></div>
         <span class="style">Blonde Ale</span>
-        <div class="shot"><img src="assets/garrafas.jpg" alt="Garrafas âmbar geladas com cones de lúpulo e cevada sobre balcão de madeira" loading="lazy" style="object-position:50% 45%"></div>
+        <div class="shot"><img src="assets/kit-garrafas-hd.jpg" alt="Kit da Mar D'Morros para levar pra casa, com garrafas de Bella Perenna, Pilsen e Doze Cordas" loading="lazy" style="object-position:50% 68%"></div>
       </article>
     </div>
-    <p class="rv" style="margin-top:26px;font-weight:600;opacity:.75">Nas torneiras o repertório gira — confere os estilos do dia no
+    <p class="rv" style="margin-top:26px;font-weight:600;opacity:.75">Dá pra levar pra casa no kit com Bella Perenna, Pilsen e Doze Cordas.
+    Nas torneiras o repertório gira — confere os estilos do dia no
       <a href="https://www.instagram.com/mardmorros/" target="_blank" rel="noopener" style="font-weight:800;text-underline-offset:3px">@mardmorros</a>.</p>
   </div>
 </section>
@@ -420,8 +478,8 @@ footer a{font-weight:700;text-underline-offset:3px;padding:8px 0;display:inline-
     rock ao vivo, esporte, domingo em família e o cachorro junto. Programação completa sempre no Instagram.</p>
 
     <figure class="culture-hero rv" style="margin-left:0;margin-right:0">
-      <img src="assets/palco.jpg" alt="Palco vazio da casa com guitarra, amplificador, microfone e bateria sob luz vermelha" loading="lazy">
-      <span class="sticker tag">O palco da casa ★</span>
+      <img src="assets/copo-fachada-hd.jpg" alt="Taça da Mar D'Morros em frente ao selo da cervejaria na fachada da casa" loading="lazy">
+      <span class="sticker tag">Taça na porta da casa ★</span>
     </figure>
 
     <div class="gigs">
@@ -438,6 +496,35 @@ footer a{font-weight:700;text-underline-offset:3px;padding:8px 0;display:inline-
       <article class="gig rv" style="--d:.14s"><span class="faixa">B3</span><span class="when">Sempre</span>
         <h3>Pet friendly</h3><p>Seu melhor amigo é bem-vindo. Aqui a família inteira coleciona momentos — de quatro patas também.</p></article>
     </div>
+
+    <div class="cozinha">
+      <figure class="rv-l">
+        <img src="assets/feijoada-hd.jpg" alt="Feijoada da casa servida em panela de pedra sabão com alças de cobre, acompanhada de arroz, couve, farofa e laranja" loading="lazy">
+        <span class="sticker red tag">panela de pedra sabão ★</span>
+      </figure>
+      <div>
+        <p class="eyebrow rv" style="color:var(--gold2)">Da cozinha</p>
+        <h3 class="rv" style="--d:.06s">Comida mineira<br><span class="gold">pra acompanhar</span> <span class="out">o copo</span></h3>
+        <p class="rv" style="--d:.12s">Nem só de chopp vive o rolê: a cozinha da casa serve o clássico mineiro do
+        jeito certo — feijoada na panela de pedra sabão, com arroz soltinho, couve fatiada fina, farofa e laranja.
+        E quando o frio aperta nos morros, entra a temporada de caldos.</p>
+        <div class="chips rv" style="--d:.18s">
+          <span class="chip fill">Feijoada da casa</span>
+          <span class="chip">Caldos no inverno</span>
+          <span class="chip">Pra dividir na mesa</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="reel rv" href="https://www.instagram.com/reel/C-sCkb4RZs_/" target="_blank" rel="noopener"
+       aria-label="Assistir ao vídeo oficial da Mar D'Morros no Instagram (abre em nova aba)">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg></span>
+      <span>
+        <span class="kick">Vídeo da casa · Instagram</span>
+        <span class="big">Assiste a casa<br><span class="out">em movimento</span></span>
+        <span class="sub">aperte o play e cola no reel oficial ↗</span>
+      </span>
+    </a>
   </div>
 </section>
 
@@ -450,17 +537,24 @@ footer a{font-weight:700;text-underline-offset:3px;padding:8px 0;display:inline-
     <h2 class="big rv">Cola <span class="amber">na casa</span></h2>
 
     <div class="visit-hero rv">
-      <img id="visitImg" src="assets/taproom.jpg" alt="Balcão da Mar D'Morros com torneiras de chopp, copos servidos, pôsteres de rock, neon, skate e barris" loading="lazy">
-      <span class="sticker cream tag">O balcão da casa ★</span>
+      <img id="visitImg" src="assets/fachada-hd.jpg" alt="Fachada da Cervejaria Mar D'Morros em Conselheiro Lafaiete, com o selo da casa na parede de concreto e vidro refletindo o céu" loading="lazy" style="object-position:50% 42%">
+      <span class="sticker cream tag">A casa por fora ★</span>
     </div>
 
-    <div class="visit-grid">
-      <div class="visit-card rv"><h3>Endereço</h3>
-        <p>R. Dr. Mário de Rezende Dutra, 460<small>Ouro Verde — Conselheiro Lafaiete · MG</small></p></div>
-      <div class="visit-card rv" style="--d:.07s"><h3>Quando</h3>
-        <p>De quinta a domingo<small>Quinta tem rodízio de chopp · domingo tem samba rock</small></p></div>
-      <div class="visit-card rv" style="--d:.14s"><h3>Reservas</h3>
-        <p>(31) 99604-2515<small>WhatsApp ou pelo link de reservas da casa</small></p></div>
+    <div class="visit-split">
+      <figure class="visit-taps rv-l">
+        <img src="assets/torneiras-pilsen-hd.jpg" alt="Torneiras de chopp da casa atrás da garrafa de Pilsen, caneca servida e linguiças na tábua de madeira" loading="lazy">
+        <span class="sticker tag">Direto das torneiras da casa ★</span>
+      </figure>
+
+      <div class="visit-grid">
+        <div class="visit-card rv"><h3>Endereço</h3>
+          <p>R. Dr. Mário de Rezende Dutra, 460<small>Ouro Verde — Conselheiro Lafaiete · MG</small></p></div>
+        <div class="visit-card rv" style="--d:.07s"><h3>Quando</h3>
+          <p>De quinta a domingo<small>Quinta tem rodízio de chopp · domingo tem samba rock</small></p></div>
+        <div class="visit-card rv" style="--d:.14s"><h3>Reservas</h3>
+          <p>(31) 99604-2515<small>WhatsApp ou pelo link de reservas da casa</small></p></div>
+      </div>
     </div>
 
     <div class="btns rv">
@@ -527,6 +621,7 @@ function revealCheck(){
 
 /* parallax discreto: marcas d'água + foto da visita */
 var paras = Array.prototype.slice.call(document.querySelectorAll("[data-para]"));
+var drifts = Array.prototype.slice.call(document.querySelectorAll("[data-drift]"));
 var visitImg = document.getElementById("visitImg");
 function parallax(){
   if(reduced) return;
@@ -537,6 +632,13 @@ function parallax(){
     var off = (r.top + r.height/2 - vh/2) * parseFloat(el.getAttribute("data-para"));
     var base = el.style.transform.indexOf("translate(-50%") > -1 ? "translate(-50%,-50%) " : "";
     el.style.transform = base + "translateY(" + off.toFixed(1) + "px) rotate(" + (off*0.01).toFixed(2) + "deg)";
+  });
+  drifts.forEach(function(img){
+    var fr = img.parentElement.getBoundingClientRect();
+    if(fr.bottom > 0 && fr.top < vh){
+      var dp = (vh - fr.top) / (vh + fr.height);
+      img.style.transform = "translateY(" + (-(dp*0.15*fr.height)).toFixed(1) + "px)";
+    }
   });
   if(visitImg){
     var vr = visitImg.parentElement.getBoundingClientRect();
